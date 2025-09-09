@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduler Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+    <h1>CPU Scheduler Visualizer</h1>
+
+    <div class="config">
+        <form id="processForm">
+            <div class="inputs-grid">
+                <div class="input-col">
+                    <label for="pid">Process ID:</label>
+                    <input type="text" id="pid" required>
+                </div>
+                <div class="input-col">
+                    <label for="arrival">Arrival Time:</label>
+                    <input type="number" id="arrival" required>
+                </div>
+                <div class="input-col">
+                    <label for="burst">Burst Time:</label>
+                    <input type="number" id="burst" required>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <div class="algorithm-col">
+                    <label for="algorithm">Algorithm:</label>
+                    <select id="algorithm" onchange="toggleInputs()">
+                        <option value="fcfs">FCFS</option>
+                        <option value="sjf">SJF</option>
+                        <option value="rr">Round Robin</option>
+                        <option value="priority">Priority Scheduling</option>
+                    </select>
+                </div>
+                <div id="quantumLabel" style="display: none;">
+                    <label for="quantum">Quantum:</label>
+                    <input type="number" id="quantum" value="2" min="1">
+                </div>
+                <div id="priorityLabel" style="display: none;">
+                    <label for="priority">Priority:</label>
+                    <input type="number" id="priority" value="1" min="1">
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <button type="button" id="visualizeBtn" onclick="runSchedule()">Visualize</button>
+                <button type="button" id="addBtn" onclick="addProcess()">Add Process</button>
+            </div>
+        </form>
+    </div>
+
+    <div>
+        <h2>Processes</h2>
+        <ul id="processList"></ul>
+    </div>
+
+    <div id="visualization">
+        <h2>Gantt Chart</h2>
+        <div id="ganttChart"></div>
+
+        <h2>Stages</h2>
+        <div id="stages"></div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CPU Scheduler Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>CPU Scheduler Visualizer</h1>
+    <div class="config">
+        <form id="processForm">
+            <label>Process ID: <input type="text" id="pid" required></label>
+            <label>Arrival Time: <input type="number" id="arrival" required></label>
+            <label>Burst Time: <input type="number" id="burst" required></label>
+            <label id="priorityLabel" style="display:none">Priority: <input type="number" id="priority" value="1" min="1"></label>
+            <button type="button" onclick="addProcess()">Add Process</button>
+        </form>
+        <div>
+            <label>Algorithm:
+                <select id="algorithm" onchange="toggleInputs()">
+                    <option value="fcfs">FCFS</option>
+                    <option value="sjf">SJF</option>
+                    <option value="rr">Round Robin</option>
+                    <option value="priority">Priority Scheduling</option>
+                </select>
+            </label>
+            <label id="quantumLabel" style="display:none">
+                Quantum: <input type="number" id="quantum" value="2" min="1">
+            </label>
+        </div>
+        <button onclick="runSchedule()">Visualize</button>
+    </div>
+    <div>
+        <h2>Processes</h2>
+        <ul id="processList"></ul>
+    </div>
+    <div id="visualization">
+        <h2>Gantt Chart</h2>
+        <div id="ganttChart"></div>
+        <h2>Stages</h2>
+        <div id="stages"></div>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
